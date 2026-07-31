@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* EcoCampus AI palette */
+  --color-primary: #0c2c55;
+  --color-primary-dark: #081f3d;
+  --color-primary-light: #17406f;
+  --color-secondary: #296374;
+  --color-secondary-dark: #1d4a58;
+  --color-secondary-light: #3b7c8e;
+  --color-accent: #629fad;
+  --color-accent-dark: #4a8494;
+  --color-accent-light: #8fbdc7;
+  --color-cream: #ededce;
+  --color-cream-dark: #e0e0b4;
+  --color-cream-light: #f6f6e2;
+
+  --shadow-soft: 0 10px 30px -10px rgb(12 44 85 / 0.12);
+  --shadow-card: 0 24px 50px -20px rgb(12 44 85 / 0.28);
+  --shadow-glow: 0 12px 40px -10px rgb(98 159 173 / 0.5);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream font-sans text-primary antialiased;
+}
+
+/* Arabic mode — Cairo covers both Arabic and Latin glyphs */
+html[lang="ar"] body,
+html[lang="ar"] .leaflet-container {
+  font-family: "Cairo", ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgb(98 159 173 / 0.35);
+  color: #0c2c55;
+}
+
+/* Thin, subtle scrollbars */
+*::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(12 44 85 / 0.18);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(12 44 85 / 0.3);
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-light via-accent to-emerald-300 bg-clip-text text-transparent;
+  }
+
+  /* Faint blueprint grid used on dark hero / CTA backgrounds */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ---------- Leaflet map polish ---------- */
+.leaflet-container {
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  background: #e8ecd4;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 50px -20px rgb(12 44 85 / 0.35);
+}
+.leaflet-popup-content {
+  margin: 0;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #ffffff;
+}
+.leaflet-popup-close-button {
+  color: rgb(12 44 85 / 0.5);
+}
+
+/* Custom status-colored map pins */
+.ecocampus-pin {
+  position: relative;
+  width: 36px;
+  height: 46px;
+  filter: drop-shadow(0 6px 10px rgb(12 44 85 / 0.35));
+}
+.ecocampus-pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ecocampus-pin-dot {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #fff;
+}
+
+/* Circular waste-type map markers */
+.ecocampus-type-marker {
+  background: transparent;
+  border: none;
+}
+.ecocampus-type-pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: var(--pin, #629fad);
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 14px rgb(12 44 85 / 0.35);
+}
+.ecocampus-type-pin::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0.9;
+}
+
