@@ -71,9 +71,13 @@ export default function Hero() {
             variants={item}
             className="mt-6 text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl xl:text-6xl"
           >
+            EcoCampus<span className="text-gradient"> AI</span>
+          </motion.h1>
+
+          <motion.p variants={item} className="mt-3 text-xl font-semibold text-white/90 sm:text-2xl">
             {t("hero.title1")}
             <span className="text-gradient block">{t("hero.title2")}</span>
-          </motion.h1>
+          </motion.p>
 
           <motion.p
             variants={item}

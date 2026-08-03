@@ -20,7 +20,7 @@ export const translations = {
 
     hero: {
       badge: "Satellite-Powered Waste Intelligence",
-      title1: "Waste Intelligence",
+      title1: "Waste Management Intelligence",
       title2: "From Orbit to Action",
       subtitle:
         "EcoCampus AI scans high-resolution satellite imagery with deep-learning models to detect, classify and value waste accumulations — automatically. From volume estimates to recovery claims, everything you need to turn waste into a resource.",
@@ -641,7 +641,7 @@ export const translations = {
 
     hero: {
       badge: "ذكاء النفايات عبر الأقمار الصناعية",
-      title1: "ذكاء النفايات",
+      title1: "ذكاء ادارة النفايات",
       title2: "من المدار إلى العمل",
       subtitle:
         "تمسح EcoCampus AI صور الأقمار الصناعية عالية الدقة بنماذج تعلم عميق لاكتشاف النفايات وتصنيفها وتقدير قيمتها تلقائيًا — من تقديرات الحجم إلى مطالبات الاسترداد، كل ما تحتاجه لتحويل النفايات إلى مورد.",
