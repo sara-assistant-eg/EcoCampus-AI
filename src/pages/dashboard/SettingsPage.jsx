@@ -66,7 +66,7 @@ export default function SettingsPage() {
     formState: { errors: orgErrors },
   } = useForm({
     defaultValues: {
-      organization: "Nile Recycling Group",
+      organization: "Demo Organization",
       region: "regions.nileWestBank",
       timezone: "Africa/Cairo (GMT+2)",
     },

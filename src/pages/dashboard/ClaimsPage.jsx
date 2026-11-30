@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Handshake, Plus, Search, X } from "lucide-react";
+import { CheckCircle2, Info, Handshake, Plus, Search, X } from "lucide-react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { StatCard } from "../../components/dashboard/OverviewCards";
 import Badge from "../../components/ui/Badge";
@@ -187,8 +187,8 @@ export default function ClaimsPage() {
             >
               {submitted ? (
                 <div className="grid place-items-center py-10 text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-emerald-100 text-emerald-600">
-                    <CheckCircle2 size={32} />
+                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-amber-100 text-amber-700">
+                    <Info size={32} />
                   </span>
                   <h3 className="mt-5 text-lg font-semibold text-primary">
                     {t("dashboard.claims.form.success")}
