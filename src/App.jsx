@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./i18n/LanguageContext";
+import PrototypeBanner from "./components/ui/PrototypeBanner";
 import ScrollToTop from "./components/ui/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import DashboardLayout from "./pages/DashboardLayout";
@@ -17,6 +18,7 @@ export default function App() {
     <LanguageProvider>
       <BrowserRouter>
         <ScrollToTop />
+        <PrototypeBanner />
         <Routes>
           {/* Public landing page */}
           <Route path="/" element={<HomePage />} />
