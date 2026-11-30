@@ -23,7 +23,7 @@ export const translations = {
       title1: "Waste Management Intelligence",
       title2: "From Orbit to Action",
       subtitle:
-        "EcoCampus AI scans high-resolution satellite imagery with deep-learning models to detect, classify and value waste accumulations — automatically. From volume estimates to recovery claims, everything you need to turn waste into a resource.",
+        "EcoCampus AI is a prototype of a platform concept: using satellite imagery and AI models to detect, classify and value waste accumulations. This demo shows how volume estimates and recovery claims could work, using illustrative data.",
       getStarted: "Get Started",
       learnMore: "Learn More",
       stats: {
@@ -58,7 +58,7 @@ export const translations = {
         },
         analyze: {
           title: "AI Analysis",
-          text: "Deep-learning models detect waste accumulation and classify it by material.",
+          text: "In the concept, AI models would detect waste accumulation and classify it by material.",
         },
         map: {
           title: "Intelligence Map",
@@ -87,7 +87,7 @@ export const translations = {
         },
         technology: {
           title: "Technology",
-          text: "Satellite imaging, deep learning and GIS combine into one intelligence center that runs automatically, from first image to recovery claim.",
+          text: "The concept combines satellite imaging, AI and GIS into one intelligence center, from first image to recovery claim.",
         },
         impact: {
           title: "Impact",
@@ -119,7 +119,7 @@ export const translations = {
         },
         aiDetection: {
           title: "AI Detection",
-          text: "Deep-learning models flag waste accumulations automatically with 94.6% precision — no manual reporting.",
+          text: "In the concept, AI models would flag waste accumulations automatically, with no manual reporting. The precision shown in this demo is illustrative.",
         },
         classification: {
           title: "Waste Classification",
@@ -185,7 +185,7 @@ export const translations = {
         email: "Work email",
         emailPh: "you@company.com",
         org: "Organization",
-        orgPh: "Nile Recycling Group",
+        orgPh: "Your organization",
         region: "Monitoring region",
         regionPh: "Nile Valley",
         message: "How can we help?",
@@ -308,6 +308,7 @@ export const translations = {
     },
 
     companies: {
+      demoOrg: "Demo Organization",
       recycleNile: "Nile Recycling Group",
       greenHarvest: "Green Harvest Farms",
       cairoWaste: "Cairo Waste Solutions",
@@ -639,7 +640,7 @@ export const translations = {
       title1: "ذكاء ادارة النفايات",
       title2: "من المدار إلى العمل",
       subtitle:
-        "تمسح EcoCampus AI صور الأقمار الصناعية عالية الدقة بنماذج تعلم عميق لاكتشاف النفايات وتصنيفها وتقدير قيمتها تلقائيًا — من تقديرات الحجم إلى مطالبات الاسترداد، كل ما تحتاجه لتحويل النفايات إلى مورد.",
+        "EcoCampus AI نموذج تجريبي لفكرة منصة: تستخدم صور الأقمار الصناعية ونماذج الذكاء الاصطناعي لاكتشاف النفايات وتصنيفها وتقدير قيمتها. يوضح هذا العرض كيف يمكن أن تعمل تقديرات الحجم ومطالبات الاسترداد باستخدام بيانات توضيحية.",
       getStarted: "ابدأ الآن",
       learnMore: "اعرف المزيد",
       stats: {
@@ -673,7 +674,7 @@ export const translations = {
         },
         analyze: {
           title: "تحليل بالذكاء الاصطناعي",
-          text: "تكتشف نماذج التعلم العميق تجمّعات النفايات وتصنّفها حسب المادة.",
+          text: "في هذه الفكرة، ستكتشف نماذج الذكاء الاصطناعي تجمّعات النفايات وتصنّفها حسب المادة.",
         },
         map: {
           title: "خريطة الاستخبارات",
@@ -702,7 +703,7 @@ export const translations = {
         },
         technology: {
           title: "التقنية",
-          text: "يجمع التصوير بالأقمار الصناعية والتعلم العميق وGIS في مركز ذكاء واحد يعمل تلقائيًا، من أول صورة حتى مطالبة الاسترداد.",
+          text: "تجمع الفكرة بين التصوير بالأقمار الصناعية والذكاء الاصطناعي وGIS في مركز ذكاء واحد، من أول صورة حتى مطالبة الاسترداد.",
         },
         impact: {
           title: "الأثر",
@@ -733,7 +734,7 @@ export const translations = {
         },
         aiDetection: {
           title: "كشف بالذكاء الاصطناعي",
-          text: "تعلّم نماذج التعلم العميق تجمّعات النفايات تلقائيًا بدقة 94.6% — دون إبلاغ يدوي.",
+          text: "في هذه الفكرة، ستكشف نماذج الذكاء الاصطناعي تجمّعات النفايات تلقائيًا دون إبلاغ يدوي. الدقة المعروضة في هذا العرض توضيحية.",
         },
         classification: {
           title: "تصنيف النفايات",
@@ -799,7 +800,7 @@ export const translations = {
         email: "البريد الوظيفي",
         emailPh: "you@company.com",
         org: "المؤسسة",
-        orgPh: "مجموعة النيل لإعادة التدوير",
+        orgPh: "مؤسستك",
         region: "منطقة المراقبة",
         regionPh: "وادي النيل",
         message: "كيف يمكننا المساعدة؟",
@@ -921,6 +922,7 @@ export const translations = {
     },
 
     companies: {
+      demoOrg: "مؤسسة تجريبية",
       recycleNile: "مجموعة النيل لإعادة التدوير",
       greenHarvest: "مزارع الحصاد الأخضر",
       cairoWaste: "حلول القاهرة للنفايات",
