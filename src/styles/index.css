@@ -146,3 +146,8 @@ html[lang="ar"] .leaflet-container {
   opacity: 0.9;
 }
 
+
+/* Room for the fixed prototype banner */
+body {
+  padding-bottom: 3.5rem;
+}
