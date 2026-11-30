@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Info, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import SectionHeading from "../ui/SectionHeading";
 import AnimatedSection from "../ui/AnimatedSection";
@@ -91,8 +91,8 @@ export default function Contact() {
                     className="grid min-h-[24rem] place-items-center text-center"
                   >
                     <div>
-                      <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-100 text-emerald-600">
-                        <CheckCircle2 size={32} />
+                      <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-amber-100 text-amber-700">
+                        <Info size={32} />
                       </span>
                       <h3 className="mt-5 text-xl font-semibold text-primary">
                         {t("contact.success.title")}
