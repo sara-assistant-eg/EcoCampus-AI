@@ -231,8 +231,8 @@ export default function ClaimsPage() {
                       <label htmlFor="claimCompany" className="mb-1.5 block text-sm font-medium text-primary">
                         {t("dashboard.claims.form.company")}
                       </label>
-                      <select id="claimCompany" className={inputCls} defaultValue="companies.greenHarvest">
-                        {["companies.recycleNile", "companies.greenHarvest", "companies.cairoWaste", "companies.deltaMetals", "companies.oasisOrganic", "companies.siwaPlastics", "companies.upperEgypt"].map((key) => (
+                      <select id="claimCompany" className={inputCls} defaultValue="companies.demoOrg">
+                        {["companies.demoOrg"].map((key) => (
                           <option key={key} value={key}>
                             {t(key)}
                           </option>
