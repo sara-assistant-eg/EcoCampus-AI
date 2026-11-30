@@ -31,15 +31,19 @@ export default function WasteCompositionChart({ className = "" }) {
       className={className}
     >
       <div role="img" aria-label={t("dashboard.charts.compositionTitle")}>
-        <ResponsiveContainer width="100%" height={260}>
+        <ResponsiveContainer width="100%" height={292}>
           <BarChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
             <CartesianGrid strokeDasharray="4 4" stroke="#e2e8f0" vertical={false} />
             <XAxis
               dataKey="category"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#64748b", fontSize: 11 }}
-              dy={8}
+              tick={{ fill: "#64748b", fontSize: 10 }}
+              interval={0}
+              angle={-35}
+              textAnchor="end"
+              height={96}
+              dy={4}
             />
             <YAxis
               axisLine={false}
@@ -59,7 +63,7 @@ export default function WasteCompositionChart({ className = "" }) {
               maxBarSize={46}
             >
               {data.map((entry) => (
-                <Cell key={entry.wasteTypeKey} fill={WASTE_TYPE_COLORS[entry.wasteTypeKey]} />
+                <Cell key={entry.wasteTypeKey} fill={WASTE_TYPE_COLORS[entry.wasteTypeKey.replace("waste.", "")]} />
               ))}
             </Bar>
           </BarChart>
