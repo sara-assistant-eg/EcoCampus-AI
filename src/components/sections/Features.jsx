@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -30,7 +31,7 @@ const ICONS = {
  * "What We Do" — 8-card feature grid with hover lift animations.
  */
 export default function Features() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section id="features" className="scroll-mt-24 bg-white py-24">
@@ -68,6 +69,12 @@ export default function Features() {
             );
           })}
         </div>
+        <p className="mt-10 text-center">
+          <Link to="/yolo" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">
+            {lang === "ar" ? "جرّب نموذج YOLOv8 التجريبي في متصفحك" : "Try the demo YOLOv8 model in your browser"}
+            <ArrowUpRight size={14} className="rtl:-scale-x-100" />
+          </Link>
+        </p>
       </div>
     </section>
   );

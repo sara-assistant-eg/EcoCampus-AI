@@ -12,6 +12,7 @@ import ClaimsPage from "./pages/dashboard/ClaimsPage";
 import SubscriptionsPage from "./pages/dashboard/SubscriptionsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
 import MarketplacePage from "./pages/MarketplacePage";
+import YoloPage from "./pages/YoloPage";
 import ChatWidget from "./chat/ChatWidget";
 import LoginPage from "./pages/LoginPage";
 import { AuthProvider } from "./auth/AuthContext";
@@ -31,6 +32,7 @@ export default function App() {
 
           <Route path="/login" element={<LoginPage />} />
           <Route path="/marketplace" element={<MarketplacePage />} />
+          <Route path="/yolo" element={<YoloPage />} />
 
           {/* Authenticated dashboard */}
           <Route path="/dashboard" element={<RequireAuth><DashboardLayout /></RequireAuth>}>
