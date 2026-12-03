@@ -35,7 +35,7 @@ export default function About() {
             <div className="absolute -end-16 -top-16 h-56 w-56 rounded-full border border-white/10" aria-hidden="true" />
             <div className="absolute -end-8 -top-8 h-56 w-56 rounded-full border border-white/10" aria-hidden="true" />
 
-            <div className="relative flex h-72 flex-col justify-between sm:h-80">
+            <div className="relative flex flex-col gap-8">
               <div className="flex items-start justify-between">
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 text-accent-light backdrop-blur">
                   <Satellite size={28} />
@@ -45,57 +45,38 @@ export default function About() {
                 </span>
               </div>
               <div>
-                <p className="text-3xl font-semibold leading-snug text-white">
+                <p className="text-2xl font-semibold leading-snug text-white sm:text-3xl">
                   {t("about.quote")}
                 </p>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
                   {t("about.quoteSub")}
                 </p>
               </div>
+
+              {/* Mini stat cards: inside the visual, in normal flow (no clipping or overlap) */}
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-3">
+                {[
+                  { y: [0, -6, 0], d: 5, delay: 0, icon: CheckCircle2, bg: "bg-emerald-100 text-emerald-600", v: "94.6%", k: "about.mini.accuracy" },
+                  { y: [0, 6, 0], d: 6, delay: 1.2, icon: Globe2, bg: "bg-accent/20 text-secondary", v: "1,284+", k: "about.mini.sites" },
+                  { y: [0, -5, 0], d: 5.5, delay: 2.2, icon: BarChart3, bg: "bg-blue-100 text-blue-600", v: "$2.4M", k: "about.mini.value" },
+                ].map((c) => (
+                  <motion.div
+                    key={c.k}
+                    animate={{ y: c.y }}
+                    transition={{ duration: c.d, repeat: Infinity, ease: "easeInOut", delay: c.delay }}
+                    className="flex items-center gap-3 rounded-2xl bg-white/95 p-3 shadow-card backdrop-blur"
+                  >
+                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${c.bg}`}>
+                      <c.icon size={20} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-primary" dir="ltr">{c.v}</span>
+                      <span className="block text-[11px] leading-tight text-slate-500">{t(c.k)}</span>
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
             </div>
-
-            {/* Floating mini-cards */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -end-4 top-16 flex items-center gap-3 rounded-2xl bg-white/95 p-4 shadow-card backdrop-blur sm:-end-8"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-100 text-emerald-600">
-                <CheckCircle2 size={20} />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-primary">94.6%</span>
-                <span className="block text-[11px] text-slate-500">{t("about.mini.accuracy")}</span>
-              </span>
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-              className="absolute -bottom-6 start-6 flex items-center gap-3 rounded-2xl bg-white/95 p-4 shadow-card backdrop-blur"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/20 text-secondary">
-                <Globe2 size={20} />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-primary">1,284+</span>
-                <span className="block text-[11px] text-slate-500">{t("about.mini.sites")}</span>
-              </span>
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 2.2 }}
-              className="absolute -end-3 bottom-20 flex items-center gap-3 rounded-2xl bg-white/95 p-4 shadow-card backdrop-blur sm:-end-7"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-100 text-blue-600">
-                <BarChart3 size={20} />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-primary">$2.4M</span>
-                <span className="block text-[11px] text-slate-500">{t("about.mini.value")}</span>
-              </span>
-            </motion.div>
           </div>
 
           {/* Small decorative satellite badge */}
