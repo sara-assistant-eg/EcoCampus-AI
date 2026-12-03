@@ -15,7 +15,7 @@ Live demo: https://eco-campus-ai.vercel.app/
 | Map imagery: "Satellite" (Esri) and "NASA daily" (NASA GIBS MODIS Terra true color, about 250 m per pixel) | **Real** imagery. Not high enough resolution to see waste piles |
 | Waste hotspots, heatmap, volumes, AI confidence, KPIs, charts, claims, subscriptions, the profile name in the top bar | **Illustrative** sample data. No AI model detects anything |
 | Chat assistant | Real LLM answers (Google Gemini free tier) with an offline rule-based fallback ("Basic mode"). Free-tier limits apply and can cause fallback |
-| Marketplace | **Prototype.** The 8 seed listings are demo data. Listings and requests you create are stored only in your own browser (localStorage). Nothing is sent to anyone. No payments, no verification, no shared backend |
+| Marketplace | **Prototype.** The 8 seed listings are demo data. Listings posted by signed-in users are stored in Supabase and visible to everyone (contact field only to signed-in users); requests are stored and visible to the sender and the listing owner, with no notifications. No payments, no verification, no shared backend |
 
 A banner on every page repeats that the data is illustrative.
 
@@ -73,7 +73,7 @@ src/
 ├── chat/              # Chat widget, knowledge base, offline bot
 ├── components/        # dashboard, sections, layout, ui
 ├── i18n/              # LanguageContext + EN/AR translations
-├── market/            # Marketplace demo data + localStorage helpers
+├── market/            # Marketplace demo seeds
 ├── pages/             # Landing, dashboard, login, marketplace
 ├── styles/            # Tailwind v4 theme
 └── utils/             # constants, sample data, helpers
@@ -82,7 +82,7 @@ src/
 ## Known limits and next steps
 
 - Real waste detection would need high-resolution imagery (for example Sentinel-2 or commercial) and a trained model. Not built.
-- Marketplace is not shared between users. Next step: store listings in Supabase with row-level security.
+- Marketplace listings and requests are shared via Supabase with row-level security, but there is no verification, notification or payment. The 8 seed listings are demo data.
 - Chat depends on a free-tier API with rate limits.
 - Email confirmation is off; turn it on (with a proper email sender) before real use.
 
