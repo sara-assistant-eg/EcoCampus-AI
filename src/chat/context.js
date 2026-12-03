@@ -1,0 +1,54 @@
+import {
+  HOTSPOTS, CLAIMS, PLANS, WASTE_COMPOSITION, RISK_DISTRIBUTION,
+  DETECTION_TREND, INSIGHTS,
+} from "../utils/data.js";
+import { tr } from "./lookup.js";
+
+const en = (k) => tr("en", k);
+
+/** Builds the plain-text knowledge sheet the AI model answers from (generated from the site's own data). */
+export function buildContext() {
+  const L = [];
+  L.push("# EcoCampus AI: facts from the website itself");
+  L.push(
+    "EcoCampus AI is a PROTOTYPE of a platform concept. It shows how satellite imagery and AI models could detect, classify and value waste accumulations, and connect them to recovery claims by recycling companies, farms and authorities. All figures, sites, claims, companies and people on the site are ILLUSTRATIVE demo data, not real measurements. The contact form and claim form are demos and send/save nothing. The satellite pipeline and AI detection are a concept; there is no live satellite feed or trained model behind the demo."
+  );
+  L.push(`Tagline: ${en("hero.title1")}, ${en("hero.title2")}. Region shown: Nile Valley / Aswan, Egypt.`);
+  L.push("\n## About");
+  for (const k of ["mission", "vision", "technology", "impact"]) {
+    L.push(`- ${en(`about.items.${k}.title`)}: ${en(`about.items.${k}.text`)}`);
+  }
+  L.push("\n## How it works (4 steps)");
+  for (const k of ["capture", "analyze", "map", "claim"]) {
+    L.push(`- ${en(`pipeline.steps.${k}.title`)}: ${en(`pipeline.steps.${k}.text`)}`);
+  }
+  L.push("\n## Features (8)");
+  for (const k of ["satelliteMonitoring","aiDetection","classification","estimation","riskScoring","heatmap","claims","analytics"]) {
+    L.push(`- ${en(`features.items.${k}.title`)}: ${en(`features.items.${k}.text`)}`);
+  }
+  L.push("\n## Dashboard pages (/dashboard)");
+  L.push("Overview (KPIs and latest detections), Satellite Map (satellite/street layers, heatmap, markers), Hotspots (searchable, filterable table), Analytics (charts and AI insights), Claims (claims table and a demo claim form), Subscriptions (plans), Settings (profile, organization, notification toggles, reset demo data). The site is bilingual English/Arabic (RTL) with a language toggle.");
+  L.push("\n## Hotspots (illustrative). Volume in tons, value in USD");
+  for (const h of HOTSPOTS) {
+    L.push(`- ${h.id} | ${en(h.nameKey)} [Arabic: ${tr("ar", h.nameKey)}] | ${en(h.wasteTypeKey)} [${tr("ar", h.wasteTypeKey)}] | risk ${en("risk." + h.risk)} | status ${en("status." + h.status)} | ${h.volume} t | AI confidence ${h.confidence}% (illustrative) | est. value $${h.value} | detected ${h.detectedAt}`);
+  }
+  L.push("\n## Recovery claims (illustrative). Claimed by recycling/recovery organizations");
+  for (const c of CLAIMS) {
+    const h = HOTSPOTS.find((x) => x.id === c.hotspotId);
+    L.push(`- ${c.id} | hotspot ${c.hotspotId} (${h ? en(h.nameKey) : ""}) | ${en(c.companyKey)} [Arabic: ${tr("ar", c.companyKey)}] | ${en("dashboard.claims.statuses." + c.status)} | ${c.volume} t | $${c.value} | ${c.date}`);
+  }
+  L.push("Partner organizations appearing in the demo data: " + [...new Set(CLAIMS.map((c) => en(c.companyKey)))].join(", ") + ".");
+  L.push("\n## Waste composition (tons): " + WASTE_COMPOSITION.map((w) => `${en(w.wasteTypeKey)} ${w.value}`).join(", "));
+  L.push("Risk distribution (% of sites): " + RISK_DISTRIBUTION.map((r) => `${en("risk." + r.riskKey)} ${r.value}%`).join(", "));
+  L.push("Detections last 7 days (detected/recovered): " + DETECTION_TREND.map((d) => `${d.dayKey} ${d.detected}/${d.recovered}`).join(", "));
+  L.push("Headline demo stats: 1,284+ illustrative sites, 2,400 km2 monitored area, $2.4M recoverable value, 94.6% illustrative precision.");
+  L.push("\n## AI insights shown on the Analytics page");
+  for (const i of INSIGHTS) L.push(`- ${tr("en", i.titleKey)}: ${tr("en", i.textKey)}`);
+  L.push("\n## Subscription plans (illustrative, nothing can be bought)");
+  for (const p of PLANS) {
+    L.push(`- ${en(p.nameKey)}: $${p.price}/month${p.popular ? " (most popular)" : ""}: ${p.featureKeys.map(en).join("; ")}`);
+  }
+  L.push("\n## Contact details shown on the site");
+  L.push(`Email ${en("contact.values.email")}, phone ${en("contact.values.phone")}, ${en("contact.values.address")}, response time ${en("contact.values.response")}. The contact form is a demo: nothing is sent.`);
+  return L.join("\n");
+}
