@@ -92,7 +92,7 @@ export default function ChatWidget() {
         <section
           role="dialog"
           aria-label={u.title}
-          className="pointer-events-auto absolute bottom-[5.5rem] end-3 flex h-[min(32rem,calc(100dvh-8rem))] w-[calc(100vw-1.5rem)] max-w-[24rem] flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-card sm:bottom-[4.75rem] sm:end-5"
+          className="pointer-events-auto absolute bottom-[4.75rem] end-3 flex h-[min(32rem,calc(100dvh-7.5rem))] w-[calc(100vw-1.5rem)] max-w-[24rem] flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-card sm:bottom-[3.75rem] sm:end-5"
         >
           <header className="flex items-center gap-3 bg-gradient-to-r from-primary to-secondary px-4 py-3 text-white">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15"><Leaf size={18} /></span>
@@ -147,13 +147,13 @@ export default function ChatWidget() {
         </section>
       )}
 
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-label={open ? u.close : u.open}
+      {!open && <button
+        onClick={() => setOpen(true)}
+        aria-label={u.open}
         className="pointer-events-auto absolute bottom-[4.25rem] end-3 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-secondary to-primary text-white shadow-glow transition hover:scale-105 sm:bottom-14 sm:end-5"
       >
-        {open ? <X size={24} /> : <MessageCircle size={26} />}
-      </button>
+        <MessageCircle size={26} />
+      </button>}
     </div>
   );
 }
