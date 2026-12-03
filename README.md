@@ -12,6 +12,7 @@ Live demo: https://eco-campus-ai.vercel.app/
 | --- | --- |
 | Website, dashboard UI, EN/AR (RTL) | Real, working code |
 | Sign-up / sign-in (email + password) | **Real** (Supabase Auth, free plan). `/dashboard` requires login. Email confirmation is turned off, so emails are not verified |
+| Weather and air quality widget (top of dashboard): Open-Meteo, Cairo University area | **Real** current data (CC BY 4.0, non-commercial use only). Egypt air quality comes from a ~45 km global model, so it is approximate. Cached 15 min. |
 | Map imagery: "Satellite" (Esri) and "NASA daily" (NASA GIBS MODIS Terra true color, about 250 m per pixel) | **Real** imagery. Not high enough resolution to see waste piles |
 | Waste hotspots, heatmap, volumes, AI confidence, KPIs, charts, claims, subscriptions, the profile name in the top bar | **Illustrative** sample data. No AI model detects anything |
 | Chat assistant | Real LLM answers (Google Gemini free tier) with an offline rule-based fallback ("Basic mode"). Free-tier limits apply and can cause fallback |

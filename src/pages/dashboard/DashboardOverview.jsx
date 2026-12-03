@@ -6,6 +6,7 @@ import DetectionTrendChart from "../../components/dashboard/charts/DetectionTren
 import WasteCompositionChart from "../../components/dashboard/charts/WasteCompositionChart";
 import RiskDistributionChart from "../../components/dashboard/charts/RiskDistributionChart";
 import ValueTrendChart from "../../components/dashboard/charts/ValueTrendChart";
+import LiveWeather from "../../components/dashboard/LiveWeather";
 import WasteMap from "../../components/dashboard/map/WasteMap";
 import HotspotsTable from "../../components/dashboard/HotspotsTable";
 import { HOTSPOTS } from "../../utils/data";
@@ -16,6 +17,8 @@ export default function DashboardOverview() {
 
   return (
     <div className="space-y-6">
+      <LiveWeather />
+
       {/* KPI cards */}
       <OverviewCards />
 
