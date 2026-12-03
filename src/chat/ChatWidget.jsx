@@ -15,7 +15,7 @@ const UI = {
     ai: "AI",
     basic: "Basic mode",
     basicNote: "AI service unavailable, answering from the site's built-in knowledge.",
-    chips: ["What is EcoCampus AI?", "How does it work?", "Show critical hotspots", "Who are the recycling partners?", "What plans are available?", "Is the data real?"],
+    chips: ["What is EcoCampus AI?", "How does it work?", "Show critical hotspots", "Who are the recycling partners?", "What is the marketplace?", "Is the data real?"],
   },
   ar: {
     title: "مساعد EcoCampus",
@@ -28,7 +28,7 @@ const UI = {
     ai: "ذكاء اصطناعي",
     basic: "وضع أساسي",
     basicNote: "خدمة الذكاء الاصطناعي غير متاحة، بجاوب من المعرفة المدمجة في الموقع.",
-    chips: ["إيه هي EcoCampus AI؟", "بتشتغل إزاي؟", "اعرض المواقع الحرجة", "مين شركاء إعادة التدوير؟", "إيه الخطط المتاحة؟", "هل البيانات حقيقية؟"],
+    chips: ["إيه هي EcoCampus AI؟", "بتشتغل إزاي؟", "اعرض المواقع الحرجة", "مين شركاء إعادة التدوير؟", "إيه هو السوق؟", "هل البيانات حقيقية؟"],
   },
 };
 

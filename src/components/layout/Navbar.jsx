@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import useScrolled from "../../hooks/useScrolled";
@@ -17,6 +17,8 @@ export default function Navbar() {
   const scrolled = useScrolled(40);
   const [open, setOpen] = useState(false);
   const { t, dir } = useLanguage();
+  const { pathname } = useLocation();
+  const fixHref = (h) => (h.startsWith("#") && pathname !== "/" ? "/" + h : h);
 
   const solid = scrolled || open;
   const slideX = dir === "rtl" ? 24 : -24;
@@ -43,7 +45,7 @@ export default function Navbar() {
                 {t(link.labelKey)}
               </Link>
             ) : (
-              <a key={link.labelKey} href={link.href} className={linkCls()}>
+              <a key={link.labelKey} href={fixHref(link.href)} className={linkCls()}>
                 {t(link.labelKey)}
               </a>
             )
@@ -117,7 +119,7 @@ export default function Navbar() {
                     </Link>
                   ) : (
                     <a
-                      href={link.href}
+                      href={fixHref(link.href)}
                       onClick={() => setOpen(false)}
                       className="block rounded-xl px-4 py-3 text-base font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                     >

@@ -9,6 +9,7 @@ export const NAV_LINKS = [
   { key: "about", labelKey: "nav.about", href: "#about" },
   { key: "features", labelKey: "nav.features", href: "#features" },
   { key: "dashboard", labelKey: "nav.dashboard", href: "/dashboard", external: false },
+  { key: "marketplace", labelKey: "nav.marketplace", href: "/marketplace", external: true },
   { key: "contact", labelKey: "nav.contact", href: "#contact" },
 ];
 

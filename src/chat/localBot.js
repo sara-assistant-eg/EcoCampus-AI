@@ -92,6 +92,7 @@ const INTENTS = [
   { id: "dashboard", kw: ["dashboard", "page", "settings", "overview", "لوحه", "داشبورد", "صفحات", "اعدادات"], w: 1 },
   { id: "language", kw: ["language", "arabic", "english", "rtl", "لغه", "عربي", "عربى", "انجليزي"], w: 1 },
   { id: "region", kw: ["region", "where", "coverage", "area", "egypt", "nile", "aswan", "منطقه", "فين", "اين", "مصر", "النيل", "اسوان", "تغطيه"], w: 1 },
+  { id: "market", kw: ["marketplace", "market", "sell", "seller", "buyer", "buy", "listing", "post a", "السوق", "سوق", "بيع", "بائع", "مشتري", "اعلان", "إعلان", "اشتري", "نشر"], w: 2 },
   { id: "who", kw: ["who are you", "what can you", "help", "انت مين", "مين انت", "تقدر", "مساعده", "ساعدني"], w: 2 },
 ];
 
@@ -163,6 +164,8 @@ function answerFor(id, lang, text) {
       return T(lang, "The site is fully bilingual: English and Arabic (right-to-left). Use the language toggle in the top bar. I answer in the language you write in.", "الموقع ثنائي اللغة بالكامل: إنجليزي وعربي (من اليمين لليسار). استخدم زر تبديل اللغة في الشريط العلوي. وأنا بجاوب بنفس لغة سؤالك.");
     case "region":
       return T(lang, "The demo focuses on the Nile Valley around Aswan, Egypt: Kima, El-Sahary, the High Dam perimeter, the Nile west bank, the Corniche, Kom Ombo, Edfu, Wadi Abbad, Lake Nasser north, Heissa and the Abu Simbel road. The headline stat is 2,400 km² of monitored area (illustrative).", "العرض التجريبي مركّز على وادي النيل حول أسوان، مصر: كيما، السحاري، محيط السد العالي، الضفة الغربية للنيل، الكورنيش، كوم أمبو، إدفو، وادي العباد، شمال بحيرة ناصر، هيصة وطريق أبو سمبل. والرقم الرئيسي 2,400 كم² منطقة مراقبة (توضيحي).");
+    case "market":
+      return T(lang, "The Marketplace page (/marketplace) is a demo that links sellers (farmers or anyone with waste) and buyers (recycling companies). Sellers post a listing with material, quantity, zone, price and contact. Buyers search and filter by text, type, material and zone, and send a request. Matching offers and requests of the same material show up automatically. Limits: the listings are examples, what you post is saved only in your own browser (not shared), nothing is sent to anyone, and there are no payments, logins or verification.", "صفحة السوق (/marketplace) عرض تجريبي بيربط البائعين (مزارعين أو أي حد عنده مخلفات) بالمشترين (شركات إعادة التدوير). البائع بينشر إعلان فيه المادة والكمية والمنطقة والسعر ووسيلة التواصل. المشتري بيبحث ويفلتر بالنص والنوع والمادة والمنطقة ويبعت طلب. والعروض والطلبات المتطابقة لنفس المادة بتظهر تلقائياً. حدود: الإعلانات أمثلة، وأي حاجة تنشرها بتتحفظ في متصفحك بس (مش مشتركة)، ومفيش حاجة بتتبعت لأي حد، ومفيش مدفوعات أو تسجيل دخول أو تحقق.");
     case "who":
       return T(lang, "I'm the EcoCampus AI assistant. I can explain the platform, how it works, the detected sites (try \"WS-1041\" or \"Kima\"), analytics, claims, recycling partners and plans, using only what the site contains.", "أنا مساعد EcoCampus AI. أقدر أشرح المنصة وطريقة عملها والمواقع المكتشفة (جرّب \"WS-1041\" أو \"كيما\") والتحليلات والمطالبات وشركاء التدوير والخطط، بالاعتماد على محتوى الموقع فقط.");
     default:
