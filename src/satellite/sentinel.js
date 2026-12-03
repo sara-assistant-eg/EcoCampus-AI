@@ -83,9 +83,9 @@ export async function buildLayers(scene, area, onStep) {
   ]);
   const W = 640, H = Math.round((W * (bbox[3] - bbox[1]) * 111.32) / ((bbox[2] - bbox[0]) * 111.32 * Math.cos((area.lat * Math.PI) / 180)));
   const mk = () => new Uint8ClampedArray(W * H * 4);
-  const L = { truecolor: mk(), ndvi: mk(), bsi: mk(), candidates: mk() };
+  const L = { truecolor: mk(), ndvi: mk(), bsi: mk(), ndbi: mk() };
   const sc = (b, v) => v * b.scale + b.offset;
-  const ndbiArr = new Float32Array(W * H).fill(NaN), ndviArr = new Float32Array(W * H).fill(NaN);
+  ;
   for (let j = 0; j < H; j++) {
     const lat = bbox[3] - ((j + 0.5) / H) * (bbox[3] - bbox[1]);
     for (let i = 0; i < W; i++) {
@@ -105,16 +105,9 @@ export async function buildLayers(scene, area, onStep) {
       }
       let c = rampNdvi(ndvi); L.ndvi.set([c[0], c[1], c[2], 255], o);
       c = rampBsi(bsi); L.bsi.set([c[0], c[1], c[2], 255], o);
-      ndviArr[p] = ndvi; ndbiArr[p] = (w - n) / (w + n || 1);
+      c = rampBsi((w - n) / (w + n || 1) + 0.15); L.ndbi.set([c[0], c[1], c[2], 255], o);
     }
   }
-  // Experimental screening (unvalidated): pixels in the top 10% of this view's own NDBI with NDVI < 0.15.
-  // By construction this flags roughly 5-10% of any view, so it is only a relative "look here" hint.
-  const nd = [];
-  for (let p = 0; p < W * H; p++) if (ndbiArr[p] === ndbiArr[p] && ndviArr[p] < 0.15) nd.push(ndbiArr[p]);
-  nd.sort((a, b) => a - b);
-  const thr = nd.length ? nd[Math.floor(nd.length * 0.9)] : Infinity;
-  for (let p = 0; p < W * H; p++) if (ndbiArr[p] === ndbiArr[p] && ndviArr[p] < 0.15 && ndbiArr[p] >= thr) L.candidates.set([220, 38, 38, 200], p * 4);
   const mPerPx = ((bbox[2] - bbox[0]) * 111.32 * 1000 * Math.cos((area.lat * Math.PI) / 180)) / W;
   return { layers: L, W, H, bbox, mPerPx };
 }
