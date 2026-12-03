@@ -11,6 +11,7 @@ import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
 import ClaimsPage from "./pages/dashboard/ClaimsPage";
 import SubscriptionsPage from "./pages/dashboard/SubscriptionsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
+import MarketplacePage from "./pages/MarketplacePage";
 import ChatWidget from "./chat/ChatWidget";
 import NotFoundPage from "./pages/NotFoundPage";
 
@@ -23,6 +24,8 @@ export default function App() {
         <Routes>
           {/* Public landing page */}
           <Route path="/" element={<HomePage />} />
+
+          <Route path="/marketplace" element={<MarketplacePage />} />
 
           {/* Authenticated dashboard */}
           <Route path="/dashboard" element={<DashboardLayout />}>
