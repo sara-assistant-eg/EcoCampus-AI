@@ -59,9 +59,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="relative min-h-screen bg-cream">
+      <div className="absolute inset-x-0 top-0 h-24 bg-primary" />
       <Navbar />
-      <main className="mx-auto flex max-w-md flex-col px-4 pb-24 pt-32">
+      <main className="relative mx-auto flex w-full max-w-md flex-col px-4 pb-24 pt-32">
         <div className="rounded-2xl bg-white p-6 shadow-lg sm:p-8">
           <h1 className="text-2xl font-bold text-primary">{mode === "signin" ? t.signin : t.signup}</h1>
           <form onSubmit={submit} className="mt-6 space-y-4">
