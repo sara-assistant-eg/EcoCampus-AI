@@ -1,59 +1,92 @@
 # EcoCampus AI
 
-Satellite-powered waste intelligence platform. EcoCampus AI uses satellite imagery and AI detection to map illegal waste hotspots, estimate their volume and environmental impact, and connect cleanup partners to verified claims — with a bilingual (English / Arabic, RTL) dashboard.
+A **prototype** of a satellite waste-intelligence platform, with an English / Arabic (RTL) website, a dashboard, a demo marketplace and an AI chat assistant.
+
+Live demo: https://eco-campus-ai.vercel.app/
+
+> **Read this first.** EcoCampus AI is a concept demo. It does **not** detect waste from satellite images. The hotspots, volumes, confidence scores, KPIs and claims on the dashboard are illustrative sample data. See [What is real and what is illustrative](#what-is-real-and-what-is-illustrative).
+
+## What is real and what is illustrative
+
+| Part | Status |
+| --- | --- |
+| Website, dashboard UI, EN/AR (RTL) | Real, working code |
+| Sign-up / sign-in (email + password) | **Real** (Supabase Auth, free plan). `/dashboard` requires login. Email confirmation is turned off, so emails are not verified |
+| Map imagery: "Satellite" (Esri) and "NASA daily" (NASA GIBS MODIS Terra true color, about 250 m per pixel) | **Real** imagery. Not high enough resolution to see waste piles |
+| Waste hotspots, heatmap, volumes, AI confidence, KPIs, charts, claims, subscriptions, the profile name in the top bar | **Illustrative** sample data. No AI model detects anything |
+| Chat assistant | Real LLM answers (Google Gemini free tier) with an offline rule-based fallback ("Basic mode"). Free-tier limits apply and can cause fallback |
+| Marketplace | **Prototype.** The 8 seed listings are demo data. Listings and requests you create are stored only in your own browser (localStorage). Nothing is sent to anyone. No payments, no verification, no shared backend |
+
+A banner on every page repeats that the data is illustrative.
 
 ## Features
 
-- **Satellite waste detection** — hotspots detected from orbital imagery with volume, confidence, and risk scoring
-- **Interactive map** — satellite / street layer toggle, volume-weighted heatmap, category-colored markers with popup details
-- **Analytics** — detection trends, waste composition, risk distribution, and monthly recovery value charts
-- **Claims workflow** — submit and track cleanup claims against hotspots (under review → claimed → recovered)
-- **Subscriptions** — tiered plans (Starter / Professional / Enterprise)
-- **Bilingual UI** — full English and Arabic (RTL) translations with Cairo typeface
+- Landing page with About, Features, How it works and Contact sections.
+- Dashboard: overview KPIs, satellite map, hotspots table, analytics charts, claims, subscriptions, settings (all with sample data).
+- Map with Satellite (Esri), NASA daily (NASA GIBS), and Streets layers, heatmap and markers.
+- Login page and protected dashboard.
+- Marketplace at `/marketplace`: browse, search and filter offers and requests, post a listing, send a request, see automatic matches.
+- Chat assistant (bottom corner) that knows the site, dashboard and marketplace, in English and Arabic.
 
-## Tech Stack
+## Tech stack
 
-- [React 19](https://react.dev) + [Vite 6](https://vite.dev)
-- [Tailwind CSS v4](https://tailwindcss.com)
-- [React Router 7](https://reactrouter.com)
-- [Recharts](https://recharts.org) — analytics charts
-- [Leaflet](https://leafletjs.com) + [react-leaflet](https://react-leaflet.js.org) + [leaflet.heat](https://github.com/Leaflet/Leaflet.heat) — map, markers, heatmap
-- [Framer Motion](https://www.framer.com/motion/) — animations
-- [lucide-react](https://lucide.dev) — icons
-- [React Hook Form](https://react-hook-form.com) — forms
+React 19, Vite 6, Tailwind CSS v4, React Router 7, Recharts, Leaflet + react-leaflet + leaflet.heat, Framer Motion, lucide-react, React Hook Form, `@supabase/supabase-js`. Chat API: a Vercel serverless function (`api/chat.js`) calling the Gemini API.
 
-## Getting Started
+## Setup
 
-Prerequisites: Node.js 18+ (npm).
+Prerequisites: Node.js 18+.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the dev server URL (default `http://localhost:5173`).
+Open `http://localhost:5173`. The site, map, marketplace and login work locally. The chat falls back to "Basic mode" unless the API route is running with a key (use `vercel dev` with the variable below).
 
-### Scripts
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Vite dev server |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview the production build |
 
-| Command           | Description                       |
-| ----------------- | --------------------------------- |
-| `npm run dev`     | Start the Vite dev server         |
-| `npm run build`   | Production build to `dist/`       |
-| `npm run preview` | Preview the production build      |
+### Environment variables
 
-## Project Structure
+Set these in the hosting project (for example Vercel > Settings > Environment Variables). Never commit values.
+
+| Name | Where | Purpose |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Server only (Vercel) | Key for the Gemini API used by `api/chat.js`. Without it the chat uses the offline fallback |
+| `GEMINI_MODELS` | Server only, optional | Comma-separated model list to try in order. A default list is built in |
+
+The Supabase project URL and publishable (public) key are in `src/auth/supabase.js`. They are meant to be public. To use your own project, replace them. Do not put a Supabase secret or service key in the client.
+
+## Deployment
+
+The repo is connected to Vercel. Every push to `master` deploys. `vercel.json` sets up the API function and single-page-app routing.
+
+## Project structure
 
 ```
+api/chat.js            # Serverless chat route (Gemini, server-side key)
 src/
-├── components/
-│   ├── dashboard/        # Sidebar, TopNav, KPIs, hotspots table, map, charts
-│   ├── sections/         # Landing page sections (Hero, Features, Pipeline, …)
-│   └── ui/               # Badge, Card, Logo, buttons, inputs, modal
-├── i18n/                 # LanguageContext + EN/AR translations
-├── pages/                # Landing + dashboard pages
-├── styles/               # Tailwind v4 theme
-└── utils/                # constants, mock data, date helpers, hooks
+├── auth/              # Supabase client, AuthContext, RequireAuth
+├── chat/              # Chat widget, knowledge base, offline bot
+├── components/        # dashboard, sections, layout, ui
+├── i18n/              # LanguageContext + EN/AR translations
+├── market/            # Marketplace demo data + localStorage helpers
+├── pages/             # Landing, dashboard, login, marketplace
+├── styles/            # Tailwind v4 theme
+└── utils/             # constants, sample data, helpers
 ```
+
+## Known limits and next steps
+
+- Real waste detection would need high-resolution imagery (for example Sentinel-2 or commercial) and a trained model. Not built.
+- Marketplace is not shared between users. Next step: store listings in Supabase with row-level security.
+- Chat depends on a free-tier API with rate limits.
+- Email confirmation is off; turn it on (with a proper email sender) before real use.
+
+See [Releases](https://github.com/sara-assistant-eg/EcoCampus-AI/releases) for the changelog.
 
 ## License
 
