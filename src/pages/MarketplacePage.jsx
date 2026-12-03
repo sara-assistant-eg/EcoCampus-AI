@@ -202,7 +202,7 @@ export default function MarketplacePage() {
       </main>
 
       {reqFor && (
-        <div className="fixed inset-0 z-[95] flex items-end justify-center bg-primary-dark/60 p-3 sm:items-center" role="dialog" aria-modal="true" aria-label={u.reqTitle}>
+        <div className="fixed inset-0 z-[110] flex items-end justify-center bg-primary-dark/60 p-3 sm:items-center" role="dialog" aria-modal="true" aria-label={u.reqTitle}>
           <div className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-card">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-lg font-bold text-primary">{sent ? u.sentTitle : u.reqTitle}</h2>
