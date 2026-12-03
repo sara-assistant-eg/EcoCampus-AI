@@ -151,3 +151,7 @@ html[lang="ar"] .leaflet-container {
 body {
   padding-bottom: 3.5rem;
 }
+
+/* Prevent horizontal overflow on mobile (decorative blobs, wide children) */
+html, body { max-width: 100%; overflow-x: clip; }
+#root, main { max-width: 100%; overflow-x: clip; }
