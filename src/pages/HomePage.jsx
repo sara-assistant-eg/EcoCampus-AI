@@ -4,6 +4,7 @@ import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
 import Features from "../components/sections/Features";
 import Pipeline from "../components/sections/Pipeline";
+import Gallery from "../components/sections/Gallery";
 import Cta from "../components/sections/Cta";
 import Contact from "../components/sections/Contact";
 
@@ -17,6 +18,7 @@ export default function HomePage() {
         <About />
         <Features />
         <Pipeline />
+        <Gallery />
         <Cta />
         <Contact />
       </main>
