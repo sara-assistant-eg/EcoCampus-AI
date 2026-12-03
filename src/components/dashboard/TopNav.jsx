@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, ChevronRight, Menu, Search } from "lucide-react";
 import { useLanguage } from "../../i18n/LanguageContext";
+import { useAuth } from "../../auth/AuthContext";
 import LanguageToggle from "../../i18n/LanguageToggle";
 import { NOTIFICATIONS } from "../../utils/data";
 
@@ -27,6 +28,7 @@ export default function TopNav({ onMenuClick }) {
 
   const pageKey = PAGE_KEYS[pathname] ?? "overview";
 
+  const { user, signOut } = useAuth();
   return (
     <header className="sticky top-0 z-20 border-b border-primary/5 bg-white/80 backdrop-blur-xl">
       <div className="flex items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -67,6 +69,11 @@ export default function TopNav({ onMenuClick }) {
           </label>
 
           <LanguageToggle />
+          {user && (
+            <button type="button" onClick={signOut} title={user.email} className="rounded-lg border border-primary/15 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/5">
+              {document.documentElement.lang === "ar" ? "خروج" : "Sign out"}
+            </button>
+          )}
 
           {/* Notifications */}
           <div className="relative">

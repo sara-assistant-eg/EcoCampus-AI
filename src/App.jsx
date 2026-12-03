@@ -13,11 +13,15 @@ import SubscriptionsPage from "./pages/dashboard/SubscriptionsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
 import MarketplacePage from "./pages/MarketplacePage";
 import ChatWidget from "./chat/ChatWidget";
+import LoginPage from "./pages/LoginPage";
+import { AuthProvider } from "./auth/AuthContext";
+import RequireAuth from "./auth/RequireAuth";
 import NotFoundPage from "./pages/NotFoundPage";
 
 export default function App() {
   return (
     <LanguageProvider>
+      <AuthProvider>
       <BrowserRouter>
         <ScrollToTop />
         <PrototypeBanner />
@@ -25,10 +29,11 @@ export default function App() {
           {/* Public landing page */}
           <Route path="/" element={<HomePage />} />
 
+          <Route path="/login" element={<LoginPage />} />
           <Route path="/marketplace" element={<MarketplacePage />} />
 
           {/* Authenticated dashboard */}
-          <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route path="/dashboard" element={<RequireAuth><DashboardLayout /></RequireAuth>}>
             <Route index element={<DashboardOverview />} />
             <Route path="map" element={<MapPage />} />
             <Route path="hotspots" element={<HotspotsPage />} />
@@ -42,6 +47,7 @@ export default function App() {
         </Routes>
         <ChatWidget />
       </BrowserRouter>
+      </AuthProvider>
     </LanguageProvider>
   );
 }
