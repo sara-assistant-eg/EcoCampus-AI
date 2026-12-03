@@ -118,6 +118,8 @@ export default function WasteMap({
   const { t, dir } = useLanguage();
   const [base, setBase] = useState("satellite");
   const [showHeat, setShowHeat] = useState(true);
+  const gibsDate = useMemo(() => new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 10), []);
+  const isAr = dir === "rtl";
   const [showMarkers, setShowMarkers] = useState(true);
 
   const selected = useMemo(
@@ -142,7 +144,15 @@ export default function WasteMap({
         scrollWheelZoom={false}
         className="z-0 h-full w-full"
       >
-        {base === "satellite" ? <SatelliteTiles /> : (
+        {base === "satellite" ? <SatelliteTiles /> : base === "nasa" ? (
+          <TileLayer
+            key={gibsDate}
+            attribution='Imagery: NASA GIBS / EOSDIS (MODIS Terra true color)'
+            url={`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${gibsDate}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`}
+            maxNativeZoom={9}
+            maxZoom={12}
+          />
+        ) : (
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -225,11 +235,18 @@ export default function WasteMap({
           ))}
       </MapContainer>
 
+      <div className="pointer-events-none absolute bottom-3 start-3 z-[500] max-w-[75%] rounded-lg bg-white/90 px-2.5 py-1.5 text-[10px] font-medium leading-snug text-primary shadow-soft">
+        {base === "nasa"
+          ? (isAr ? `صور حقيقية: ناسا GIBS، MODIS، ${gibsDate} (دقة ~250م). النقاط والخريطة الحرارية توضيحية.` : `Real imagery: NASA GIBS, MODIS, ${gibsDate} (~250 m). Hotspots and heatmap are illustrative.`)
+          : (isAr ? "الصور حقيقية (Esri). النقاط والخريطة الحرارية توضيحية." : "Imagery is real (Esri). Hotspots and heatmap are illustrative.")}
+      </div>
+
       {/* Layer controls */}
       <div className="absolute end-3 top-3 z-[500] flex flex-col gap-2">
         <div className="flex overflow-hidden rounded-xl border border-primary/10 bg-white shadow-soft" role="group" aria-label={t("dashboard.map.layers")}>
           {[
             { key: "satellite", label: t("dashboard.map.satellite") },
+            { key: "nasa", label: isAr ? "ناسا (حقيقي)" : "NASA daily" },
             { key: "streets", label: t("dashboard.map.streets") },
           ].map((layer) => (
             <button
