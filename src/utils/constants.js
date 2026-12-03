@@ -10,6 +10,7 @@ export const NAV_LINKS = [
   { key: "features", labelKey: "nav.features", href: "#features" },
   { key: "dashboard", labelKey: "nav.dashboard", href: "/dashboard", external: false },
   { key: "marketplace", labelKey: "nav.marketplace", href: "/marketplace", external: true },
+  { key: "yolo", labelKey: "nav.yolo", href: "/yolo", external: true },
   { key: "contact", labelKey: "nav.contact", href: "#contact" },
 ];
 
@@ -46,6 +47,7 @@ export const FOOTER_LINKS = [
       { labelKey: "footer.quick.about", href: "#about" },
       { labelKey: "footer.quick.features", href: "#features" },
       { labelKey: "footer.quick.dashboard", href: "/dashboard" },
+      { labelKey: "footer.quick.yolo", href: "/yolo" },
       { labelKey: "footer.quick.contact", href: "#contact" },
     ],
   },

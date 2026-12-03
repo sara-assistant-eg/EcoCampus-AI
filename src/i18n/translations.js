@@ -15,6 +15,7 @@ export const translations = {
       features: "Features",
       dashboard: "Dashboard",
       marketplace: "Marketplace",
+      yolo: "AI Model",
       contact: "Contact",
       getStarted: "Get Started",
     },
@@ -215,6 +216,7 @@ export const translations = {
       resources: "Resources",
       contact: "Contact",
       quick: {
+        yolo: "AI Model (YOLOv8)",
         home: "Home",
         about: "About Us",
         features: "Features",
@@ -633,6 +635,7 @@ export const translations = {
       features: "المميزات",
       dashboard: "لوحة التحكم",
       marketplace: "السوق",
+      yolo: "نموذج الذكاء",
       contact: "تواصل معنا",
       getStarted: "ابدأ الآن",
     },
@@ -830,6 +833,7 @@ export const translations = {
       resources: "الموارد",
       contact: "تواصل معنا",
       quick: {
+        yolo: "نموذج الذكاء (YOLOv8)",
         home: "الرئيسية",
         about: "من نحن",
         features: "المميزات",
